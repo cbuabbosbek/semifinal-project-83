@@ -3,8 +3,10 @@
 
 // commonJS
 const TelegramBot = require("node-telegram-bot-api");
+const { config } = require("dotenv");
+config();
 
-const TOKEN = "8399278388:AAGykqnSENSW30QNMGLJYFUbG-5-JskSSuE";
+const TOKEN = process.env.BOT_TOKEN;
 
 const bot = new TelegramBot(TOKEN, { polling: true });
 
