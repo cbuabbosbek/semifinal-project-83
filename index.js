@@ -10,9 +10,22 @@ const TOKEN = process.env.BOT_TOKEN;
 
 const bot = new TelegramBot(TOKEN, { polling: true });
 
+let usersData = [
+  { chatId: 6953156991, firstName: "𝘙𝘌𝘓𝘓𝘐𝘟𝘚", admin: true },
+  { chatId: 7196631754, firstName: "komi1ova_1104", admin: true },
+  { chatId: 7665738687, firstName: "Ilyosbek", admin: true },
+  { chatId: 7484667390, firstName: "_Makhliyo🎀", admin: true },
+  { chatId: 7863501182, firstName: "Bilolbek", admin: true },
+  { chatId: 7355171161, firstName: "Baxtiyorov Jahongir", admin: true },
+  { chatId: 7853143555, firstName: "ㅤ ㅤㅤㅤㅤㅤ", admin: true },
+  { chatId: 5952289464, firstName: "Farruxbekㅤ", admin: true },
+  { chatId: 8468366787, firstName: "shkhnz_o7", admin: true },
+  { chatId: 875072364, firstName: "Abbosbek", admin: true },
+];
+
 // Arrow function (strelkali funksiya)
 bot.on("message", (msg) => {
-  console.log(msg);
+  // console.log(msg);
   const chatId = msg.chat.id;
   const text = msg.text;
   const firstName = msg.chat.first_name;
@@ -80,6 +93,28 @@ Quyidagi menyudan kerakli bo‘limni tanlang 👇
 
     bot.sendMessage(chatId, "📍 Bizning o‘quv markaz joylashuvi:");
     bot.sendLocation(chatId, latitude, longitude);
+  } else if (text == "✍️ Ro‘yxatdan o‘tish") {
+    const userExists = usersData.some((user) => user.chatId === chatId);
+    console.log("exists: ", userExists);
+    if (!userExists) {
+      usersData = [
+        ...usersData,
+        { chatId: chatId, firstName: firstName, admin: false },
+      ];
+    }
+
+    console.log(usersData);
+    bot.sendMessage(chatId, `Tabriklaymiz, siz ro'yhatdan o'tdingiz! ✅`);
+
+    usersData.forEach((user) => {
+      console.log(`user: ${user.firstName}`);
+      if (user.admin == true) {
+        bot.sendMessage(
+          user.chatId,
+          `Yangi xabar ✅\n-User: ${firstName}\n-chatId:${chatId}\n**********`
+        );
+      }
+    });
   } else {
     bot.sendMessage(
       chatId,
