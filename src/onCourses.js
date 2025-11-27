@@ -1,7 +1,6 @@
 import { bot } from "../index.js";
 
 function onCourses(chatId) {
-  console.log(`On courses... !`);
   bot.sendMessage(
     chatId,
     `

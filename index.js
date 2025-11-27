@@ -1,19 +1,28 @@
 // Module
 import TelegramBot from "node-telegram-bot-api";
 import { config } from "dotenv";
+config();
 import { onStart } from "./src/onStart.js";
 import { onCourses } from "./src/onCourses.js";
 import { onRegister } from "./src/onRegister.js";
-
-// commonJS
-// const TelegramBot = require("node-telegram-bot-api");
-// const { config } = require("dotenv");
-
-config();
+import mongoose from "mongoose";
+import onUsers from "./src/onUsers.js";
 
 const TOKEN = process.env.BOT_TOKEN;
 
 const bot = new TelegramBot(TOKEN, { polling: true });
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log(`Db is connected successfully!`);
+  })
+  .then(() => {
+    console.log(`Congratulations!`);
+  })
+  .catch(() => {
+    console.log(`Error: db is not connected...`);
+  });
 
 // Arrow function (strelkali funksiya)
 bot.on("message", (msg) => {
@@ -37,6 +46,8 @@ bot.on("message", (msg) => {
     bot.sendLocation(chatId, latitude, longitude);
   } else if (text == "✍️ Ro‘yxatdan o‘tish") {
     onRegister(chatId);
+  } else if (text == "/users") {
+    onUsers(chatId);
   } else {
     bot.sendMessage(
       chatId,
@@ -51,7 +62,7 @@ Iltimos, quyidagi tugmani bosing 👇
 });
 
 bot.on("callback_query", (query) => {
-  console.log(query);
+  // console.log(query);
   const chatId = query.message.chat.id;
   const data = query.data;
 

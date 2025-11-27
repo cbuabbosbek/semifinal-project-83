@@ -1,8 +1,23 @@
 import { bot } from "../index.js";
+import User from "./models/User.js";
 
-function onStart(chatId, firstName) {
-  console.log(`On Start....!`);
+async function onStart(chatId, firstName) {
   console.log(`${chatId} -> ${firstName}`);
+
+  const existingUser = await User.findOne({ telegramId: chatId });
+
+  console.log(!existingUser);
+  //           !  null (false)
+
+  if (!existingUser) {
+    const newUser = new User({
+      telegramId: chatId,
+      firstname: firstName,
+    });
+
+    newUser.save();
+  }
+
   bot.sendMessage(
     chatId,
     `
